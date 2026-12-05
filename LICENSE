@@ -1,21 +1,120 @@
-MIT License
+# LICENÇA PROPRIETÁRIA DE CÓDIGO-FONTE PÚBLICO
+## SOURCE-AVAILABLE PROPRIETARY SOFTWARE LICENSE
 
-Copyright (c) 2026 Arthur Costa
+**Copyright © 2026 Arthur da Costa Silva. Todos os direitos reservados.**
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+### 1. TITULARIDADE E DIREITOS AUTORAIS
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Este software, incluindo seu código-fonte, código-objeto, estrutura, organização, documentação, componentes originais e demais materiais associados, é protegido pelas leis de propriedade intelectual e direitos autorais aplicáveis.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Todos os direitos patrimoniais relativos ao software pertencem exclusivamente ao seu autor ou aos respectivos titulares legítimos.
+
+A disponibilização pública do código-fonte não constitui transferência de titularidade, renúncia de direitos autorais, domínio público ou concessão de licença de código aberto (Open Source).
+
+### 2. PERMISSÃO DE ACESSO E USO
+
+O titular concede aos usuários uma licença limitada, pessoal, não exclusiva, intransferível, não sublicenciável e gratuita para:
+
+a) Visualizar e consultar o código-fonte disponibilizado publicamente;
+
+b) Baixar cópias do código-fonte exclusivamente para estudo, avaliação e uso pessoal não comercial;
+
+c) Compilar e executar o software exclusivamente para fins pessoais, educacionais, experimentais ou de avaliação não comercial;
+
+d) Utilizar a documentação disponibilizada publicamente para compreender o funcionamento do software.
+
+Essas permissões não implicam autorização para exploração comercial, distribuição ou modificação do software.
+
+### 3. RESTRIÇÕES DE UTILIZAÇÃO
+
+Salvo autorização prévia e expressa, por escrito, do titular dos direitos autorais, é expressamente proibido:
+
+a) Modificar, adaptar, traduzir, alterar ou criar versões derivadas do software;
+
+b) Redistribuir, republicar, compartilhar ou disponibilizar publicamente o código-fonte ou qualquer parte substancial dele;
+
+c) Comercializar, vender, alugar, sublicenciar ou explorar economicamente o software, integral ou parcialmente;
+
+d) Incorporar o software ou partes substanciais de seu código em produtos, serviços ou soluções comerciais;
+
+e) Disponibilizar cópias modificadas ou não modificadas do software a terceiros;
+
+f) Remover, alterar ou ocultar avisos de direitos autorais, titularidade ou identificação de licença;
+
+g) Utilizar o software como base para desenvolver, distribuir ou comercializar produtos derivados sem autorização expressa do titular;
+
+h) Conceder a terceiros direitos de utilização que excedam aqueles expressamente previstos nesta licença.
+
+### 4. AUSÊNCIA DE TRANSFERÊNCIA DE DIREITOS
+
+Esta licença não transfere, cede ou concede quaisquer direitos de propriedade intelectual além das permissões expressamente descritas neste documento.
+
+Todos os direitos não expressamente concedidos permanecem reservados ao titular.
+
+O acesso público ao repositório, aos arquivos ou ao código-fonte não deve ser interpretado como autorização irrestrita de uso, reprodução, modificação ou distribuição.
+
+### 5. COMPONENTES E DIREITOS DE TERCEIROS
+
+Esta licença aplica-se exclusivamente aos componentes, códigos e materiais sobre os quais o titular possui direitos suficientes para conceder as permissões aqui estabelecidas.
+
+Bibliotecas, dependências, frameworks, ferramentas e componentes de terceiros permanecem sujeitos às respectivas licenças e condições de utilização.
+
+Nenhuma disposição desta licença pretende transferir ao titular direitos pertencentes a terceiros ou restringir direitos que terceiros tenham legitimamente concedido.
+
+### 6. AUSÊNCIA DE GARANTIAS
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA" (AS IS), SEM GARANTIAS DE QUALQUER NATUREZA, EXPRESSAS OU IMPLÍCITAS, NA MÁXIMA EXTENSÃO PERMITIDA PELA LEGISLAÇÃO APLICÁVEL.
+
+Isso inclui, sem limitação, garantias de comercialização, adequação a uma finalidade específica, disponibilidade, funcionamento ininterrupto, compatibilidade e ausência de erros.
+
+O titular não garante que o software atenderá às necessidades específicas de cada usuário ou que funcionará em todos os ambientes operacionais.
+
+Esta disposição não afasta garantias legais obrigatórias eventualmente aplicáveis.
+
+### 7. LIMITAÇÃO DE RESPONSABILIDADE
+
+Na máxima extensão permitida pela legislação aplicável, o titular não será responsável por danos indiretos, incidentais, especiais ou consequenciais decorrentes da utilização ou impossibilidade de utilização do software, incluindo perda de dados, interrupção de atividades ou prejuízos econômicos.
+
+Nenhuma disposição desta licença exclui ou limita responsabilidades que não possam ser legalmente excluídas ou limitadas, incluindo aquelas decorrentes de dolo, quando aplicável, ou obrigações legais de natureza imperativa.
+
+Os direitos dos consumidores e demais direitos legalmente indisponíveis permanecem integralmente preservados.
+
+### 8. VIOLAÇÃO DA LICENÇA E ENCERRAMENTO
+
+A violação das condições desta licença poderá resultar na suspensão ou encerramento das permissões de uso aqui concedidas, observada a legislação aplicável.
+
+O encerramento da licença não prejudica os direitos do titular de buscar medidas judiciais ou extrajudiciais cabíveis para proteger sua propriedade intelectual e reparar eventuais danos.
+
+O usuário deverá cessar as utilizações não autorizadas após o encerramento da licença, ressalvadas as obrigações e os direitos impostos pela legislação aplicável.
+
+### 9. EXCEÇÕES LEGAIS
+
+Nenhuma disposição desta licença deverá ser interpretada como tentativa de restringir direitos, exceções ou limitações assegurados obrigatoriamente pela legislação brasileira, incluindo as disposições aplicáveis da Lei nº 9.609/1998 e da Lei nº 9.610/1998.
+
+### 10. LEGISLAÇÃO APLICÁVEL E JURISDIÇÃO
+
+Esta licença será interpretada de acordo com as leis da República Federativa do Brasil.
+
+Eventuais controvérsias serão submetidas ao Poder Judiciário brasileiro, respeitadas as regras legais de competência e proteção do consumidor.
+
+### 11. DISPOSIÇÕES FINAIS
+
+A eventual invalidade de qualquer disposição desta licença não afetará a validade das demais cláusulas, desde que estas possam subsistir independentemente.
+
+Qualquer autorização adicional deverá ser concedida expressamente pelo titular dos direitos autorais, preferencialmente por escrito.
+
+A utilização do software implica ciência e aceitação das condições desta licença, respeitadas as normas legais aplicáveis.
+
+---
+
+**TITULAR DOS DIREITOS AUTORAIS:**
+
+Arthur da Costa Silva
+
+**ANO:** 2026
+
+**STATUS:** TODOS OS DIREITOS RESERVADOS.
+
+**TIPO:** LICENÇA PROPRIETÁRIA DE CÓDIGO-FONTE PÚBLICO.
+
+**JURISDIÇÃO:** REPÚBLICA FEDERATIVA DO BRASIL.
