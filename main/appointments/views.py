@@ -102,6 +102,7 @@ def appointment_delete_view(request, pk):
         "cancel_url": reverse("appointments:manage"),
     })
 
+
 @feature_required(Feature.SCHEDULE_TRANSPORT)
 def patient_search_view(request):
     term = request.GET.get("q", "").strip()

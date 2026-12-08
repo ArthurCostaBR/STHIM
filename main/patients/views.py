@@ -1,9 +1,8 @@
 from django.contrib import messages
-from django.db.models import ProtectedError, Q
+from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from accounts.access import Feature, feature_required
-from core.normalizers import digits_only
 from .forms import PatientForm
 from .models import Patient
 from django.db import transaction

@@ -17,7 +17,6 @@ def routes_of_appointment(appointment):
 
 
 def routes_of_patient(patient):
-    """Rotas ativas em que o paciente está, como paciente ou como acompanhante."""
     return active_routes().filter(
         Q(appointments__patient=patient) | Q(appointments__companions=patient)
     ).distinct()

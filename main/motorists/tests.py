@@ -2,15 +2,12 @@ from unittest import mock
 from django.test import TestCase
 from django.urls import reverse
 from accounts.models import Sector
-from core.factories import (
-    create_appointment, create_motorist, create_route, create_user, days, messages_of,
-)
+from core.factories import (create_appointment, create_motorist, create_route, create_user, days, messages_of,)
 from motorists.forms import MotoristsForm
 from motorists.models import Motorists
 from routes.models import TransportRecord
 
 MANAGE = reverse("motorists:manage")
-
 
 def motorist_data(**overrides):
     data = {"name": "José Santos", "cpf": "529.982.247-25", "phone": "(21) 3333-4444"}

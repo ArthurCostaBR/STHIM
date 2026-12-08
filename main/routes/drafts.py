@@ -16,7 +16,7 @@ def get_draft(request):
         date = datetime.date.fromisoformat(route["date"])
     except (TypeError, ValueError):
         return _empty()
-    if date < timezone.localdate():  # rascunho de uma data que já passou
+    if date < timezone.localdate():
         return _empty()
     return {
         "route": route,

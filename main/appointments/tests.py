@@ -54,12 +54,6 @@ class AppointmentQuerySetTests(TestCase):
         self.assertEqual(list(Appointment.objects.search("ana")), [ana])
         self.assertEqual(Appointment.objects.search("").count(), 2)
 
-    def test_unassigned(self):
-        free = create_appointment()
-        taken = create_appointment()
-        create_route([taken])
-        self.assertEqual(list(Appointment.objects.unassigned()), [free])
-
     def test_ordering(self):
         late = create_appointment(appointment_time=datetime.time(15, 0))
         early = create_appointment(appointment_time=datetime.time(8, 0))

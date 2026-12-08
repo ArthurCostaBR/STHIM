@@ -13,12 +13,6 @@ class AppointmentQuerySet(models.QuerySet):
             return self
         return self.filter(patient__in=Patient.objects.search(text).values("pk"))
 
-    def unassigned(self):
-        return self.filter(route__isnull=True)
-
-    def is_in_route(self) -> bool:
-        return self.route_id is not None
-
 class Appointment(models.Model):
 
     patient = models.ForeignKey(
@@ -78,13 +72,3 @@ class Appointment(models.Model):
 
     def __str__(self):
         return f"{self.patient.name} – {self.date:%d/%m/%Y}"
-
-    def is_in_route(self) -> bool:
-        return False
-
-    def lock_reason(self) -> str | None:
-        if self.date < timezone.localdate():
-            return
-        if self.is_in_route():
-            return
-        return None

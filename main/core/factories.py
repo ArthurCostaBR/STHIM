@@ -1,8 +1,8 @@
 """Fábricas de objetos para os testes automatizados.
 
-Cada função cria um objeto válido com valores padrão únicos; qualquer campo
-pode ser sobrescrito por argumento nomeado.
+Cada função cria um objeto válido com valores padrão únicos, podendo receber argumentos para sobrescrever os valores padrão.
 """
+
 import datetime
 import itertools
 from django.contrib.auth import get_user_model
@@ -20,7 +20,6 @@ def next_id() -> int:
 
 
 def make_cpf(n: int | None = None) -> str:
-    """Gera um CPF válido (apenas dígitos) e único para o número informado."""
     n = next_id() if n is None else n
     base = f"{n % 10**9:09d}"
     if len(set(base)) == 1:

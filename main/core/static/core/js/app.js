@@ -28,11 +28,6 @@
     }
   });
 
-  document.addEventListener("change", (event) => {
-    const field = event.target.closest("[data-autosubmit]");
-    if (field && field.value && field.form) field.form.requestSubmit();
-  });
-
   // ---------- Envio único ----------
   // Formulários com [data-submit-once] ignoram cliques repetidos enquanto a
   // página carrega (ex.: login com o servidor "acordando"). O botão não recebe
@@ -89,9 +84,7 @@
     show(withError >= 0 ? withError : 0, false);
 
     form.addEventListener("click", (event) => {
-      if (event.target.closest("[data-step-prev]")) {
-        show(current - 1, true);
-      } else if (event.target.closest("[data-step-next]")) {
+      if (event.target.closest("[data-step-next]")) {
         const invalid = $$("input, select", steps[current]).find((f) => !f.checkValidity());
         if (invalid) invalid.reportValidity();
         else show(current + 1, true);

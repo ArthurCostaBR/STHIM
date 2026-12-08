@@ -10,7 +10,6 @@ from core.validators import phone_validator, validate_cpf
 
 VALID_CPF = "52998224725"
 
-
 class ValidateCPFTests(SimpleTestCase):
     def test_accepts_valid_cpf(self):
         validate_cpf(VALID_CPF)

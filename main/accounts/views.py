@@ -22,8 +22,6 @@ def signup_view(request):
 
 
 def login_view(request):
-    # Quem já está logado não precisa (nem deve) reenviar o formulário:
-    # um token CSRF antigo de outra aba geraria erro 403.
     if request.user.is_authenticated:
         return redirect("pages:home")
 

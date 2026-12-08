@@ -1,7 +1,6 @@
 import re
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from core.validators import phone_validator
 
 def validate_not_future(value):
     if value > timezone.localdate():

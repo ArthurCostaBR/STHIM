@@ -1,16 +1,15 @@
 import logging
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from appointments.models import Appointment
 from .models import Route, TransportRecord
-from django.db.models import Q
 
 logger = logging.getLogger(__name__)
 
 class AssignmentConflict(Exception):
-    """A selected appointment has already been included in another route."""
-
+    """Tentativa de atribuir agendamentos que já estão em outra rota."""
 
 def build_records(route):
     vehicle, motorist = route.vehicle, route.motorist
@@ -73,7 +72,7 @@ def freeze_due_routes(today=None, *, wait=False) -> int:
                 TransportRecord.objects.bulk_create(
                     build_records(route), ignore_conflicts=True
                 )
-                route.appointments.all().delete()  # antes da rota, por causa do SET_NULL
+                route.appointments.all().delete()
                 route.delete()
                 frozen += 1
 
@@ -103,8 +102,8 @@ def assign_appointments(route, appointments):
     route.appointments.exclude(pk__in=ids).update(route=None)
     Appointment.objects.filter(pk__in=ids).update(route=route)
 
+
 def selectable_appointments(route_date, editing=None):
-    """Agendamentos que podem entrar na rota: os livres da data e os da própria rota."""
     free = Q(route__isnull=True)
     if editing is not None:
         free |= Q(route=editing)

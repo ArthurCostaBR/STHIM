@@ -14,6 +14,7 @@ def validate_cpf(cpf: str) -> None:
     if generated_cpf != cpf:
         raise ValidationError("CPF inválido.", code="invalid_cpf")
 
+
 def _append_verification_digit(partial_cpf: str) -> str:
         total = 0
 
@@ -26,6 +27,7 @@ def _append_verification_digit(partial_cpf: str) -> str:
         digit = digit if digit <= 9 else 0
 
         return f"{partial_cpf}{digit}"
+
 
 def phone_validator(value: str) -> None:
     if not re.fullmatch(r"[0-9]{10,11}", value):

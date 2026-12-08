@@ -3,11 +3,9 @@ from django.db.models.fields import BLANK_CHOICE_LABEL
 
 DEFAULT_EMPTY = "---------"
 
-
 def _is_default_empty(label) -> bool:
-    """Rótulo vazio padrão do Django: "---------" (USE_BLANK_CHOICE_DASH, descontinuado)
-    ou BLANK_CHOICE_LABEL ("- Select an option -", traduzível), padrão desde o Django 6.1."""
     return label is not None and str(label) in {DEFAULT_EMPTY, str(BLANK_CHOICE_LABEL)}
+
 
 class YesNoField(forms.TypedChoiceField):
 

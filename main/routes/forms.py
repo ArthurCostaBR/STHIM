@@ -11,7 +11,6 @@ from .models import Route
 
 REGION_CHOICES = [("", "Todas")] + list(Region.choices)
 
-
 class SelectionFilterForm(forms.Form):
     time = forms.ChoiceField(label="Horário", required=False)
     region = forms.ChoiceField(label="Região", required=False, choices=REGION_CHOICES)

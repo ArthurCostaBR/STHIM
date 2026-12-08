@@ -46,10 +46,63 @@ def _editing_route(draft):
     return route, route is not None
 
 
+def _route_unavailable(request):
+    clear_draft(request)
+    messages.error(request, "A rota que estava sendo editada não está mais disponível.")
+    return redirect("routes:manage")
+
+
 def _strip_accents(text):
     return "".join(
         c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn"
     )
+
+
+def _register_route(request, draft, editing, vehicle, selected, results_url):
+    appointments = list(
+        selectable_appointments(draft["date"], editing).filter(pk__in=selected)
+    )
+    if not appointments:
+        messages.error(request, "Selecione ao menos um agendamento para cadastrar a rota.")
+        return redirect(results_url)
+
+    people = _people(appointments)
+    if people > vehicle.seats:
+        messages.error(
+            request,
+            f"Limite máximo atingido: a seleção tem {people} pessoas (pacientes e "
+            f"acompanhantes) e o veículo tem {vehicle.seats} vagas.",
+        )
+        return redirect(results_url)
+
+    form = RouteForm(draft["route"], instance=editing)
+    if not form.is_valid():
+        problems = " ".join(error for errors in form.errors.values() for error in errors)
+        messages.error(request, f"Revise os dados da rota: {problems}")
+        return redirect("routes:register")
+
+    try:
+        with transaction.atomic():
+            route = form.save(commit=False)
+            if editing is None:
+                route.registered_by = request.user
+            route.save()
+            assign_appointments(route, appointments)
+            log_action(
+                request.user,
+                AuditLog.Action.UPDATE if editing else AuditLog.Action.CREATE,
+                route,
+            )
+    except AssignmentConflict:
+        messages.error(
+            request,
+            "Algum agendamento selecionado foi incluído em outra rota. Revise a seleção.",
+        )
+        return redirect(results_url)
+
+    clear_draft(request)
+    messages.success(request, "Rota atualizada." if editing else "Rota cadastrada.")
+    return redirect("routes:manage" if editing else "routes:register")
 
 
 @feature_required(Feature.ROUTES)
@@ -57,9 +110,7 @@ def route_register_view(request):
     draft = get_draft(request)
     editing, ok = _editing_route(draft)
     if not ok:
-        clear_draft(request)
-        messages.error(request, "A rota que estava sendo editada não está mais disponível.")
-        return redirect("routes:manage")
+        return _route_unavailable(request)
 
     form = RouteForm(
         request.POST or None, instance=editing, initial=draft["route"] or {}
@@ -83,9 +134,7 @@ def route_selection_view(request):
     draft = get_draft(request)
     editing, ok = _editing_route(draft)
     if not ok:
-        clear_draft(request)
-        messages.error(request, "A rota que estava sendo editada não está mais disponível.")
-        return redirect("routes:manage")
+        return _route_unavailable(request)
 
     if not draft["route"]:
         messages.warning(request, "Preencha os dados da rota antes de selecionar os pacientes.")
@@ -100,64 +149,19 @@ def route_selection_view(request):
     selected = set(draft["selected"])
     data = request.POST if request.method == "POST" else request.GET
     filters = SelectionFilterForm(data or None, route_date=route_date, editing=editing)
-    valid = filters.is_valid() if filters.is_bound else True
-    cleaned = filters.cleaned_data if filters.is_bound and valid else {}
-    route_id = editing.pk if editing else None
+    cleaned = filters.cleaned_data if filters.is_bound and filters.is_valid() else {}
 
     if request.method == "POST":
         shown = _ids(request.POST.getlist("shown"))
         checked = _ids(request.POST.getlist("appointments"))
         selected = (selected - shown) | checked
+        route_id = editing.pk if editing else None
         save_draft(request, route=draft["route"], selected=selected, route_id=route_id)
         results_url = _selection_url(cleaned)
 
         if request.POST.get("action") != "register":
             return redirect(results_url)
-
-        appointments = list(
-            selectable_appointments(route_date, editing).filter(pk__in=selected)
-        )
-        if not appointments:
-            messages.error(request, "Selecione ao menos um agendamento para cadastrar a rota.")
-            return redirect(results_url)
-
-        people = _people(appointments)
-        if people > vehicle.seats:
-            messages.error(
-                request,
-                f"Limite máximo atingido: a seleção tem {people} pessoas (pacientes e "
-                f"acompanhantes) e o veículo tem {vehicle.seats} vagas.",
-            )
-            return redirect(results_url)
-
-        form = RouteForm(draft["route"], instance=editing)
-        if not form.is_valid():
-            problems = " ".join(error for errors in form.errors.values() for error in errors)
-            messages.error(request, f"Revise os dados da rota: {problems}")
-            return redirect("routes:register")
-
-        try:
-            with transaction.atomic():
-                route = form.save(commit=False)
-                if editing is None:
-                    route.registered_by = request.user
-                route.save()
-                assign_appointments(route, appointments)
-                log_action(
-                    request.user,
-                    AuditLog.Action.UPDATE if editing else AuditLog.Action.CREATE,
-                    route,
-                )
-        except AssignmentConflict:
-            messages.error(
-                request,
-                "Algum agendamento selecionado foi incluído em outra rota. Revise a seleção.",
-            )
-            return redirect(results_url)
-
-        clear_draft(request)
-        messages.success(request, "Rota atualizada." if editing else "Rota cadastrada.")
-        return redirect("routes:manage" if editing else "routes:register")
+        return _register_route(request, draft, editing, vehicle, selected, results_url)
 
     base = selectable_appointments(route_date, editing)
     listed = base

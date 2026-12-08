@@ -8,12 +8,10 @@ from core.formatters import format_cep, format_cpf, format_phone, format_sus
 from patients.models import Color, Sex
 from . import pdf
 
-
 WEEKDAYS = [
     "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira",
     "Sexta-feira", "Sábado", "Domingo",
 ]
-
 
 def _label(choices_class, value):
     return dict(choices_class.choices).get(value, value)
@@ -33,7 +31,6 @@ def _count_text(patients, companions):
         f"{_plural(companions, 'acompanhante', 'acompanhantes')} = "
         f"{_plural(patients + companions, 'pessoa', 'pessoas')}"
     )
-
 
 
 def build_route_sheet(route, user):

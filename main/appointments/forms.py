@@ -12,11 +12,6 @@ class PatientChoiceField(forms.ModelChoiceField):
         return f"{obj.name} | {obj.document}"
 
 
-class PatientMultipleChoiceField(forms.ModelMultipleChoiceField):
-    def label_from_instance(self, obj):
-        return f"{obj.name} | {obj.document}"
-
-
 class AppointmentForm(forms.ModelForm):
     patient = PatientChoiceField(
         queryset=Patient.objects.none(),

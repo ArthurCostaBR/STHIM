@@ -28,7 +28,6 @@ class PatientsReportForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # order_by explícito: evita que o Meta.ordering quebre o distinct()
         times = set(
             TransportRecord.objects.order_by("departure_time")
             .values_list("departure_time", flat=True).distinct()
